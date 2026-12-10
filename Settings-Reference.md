@@ -50,14 +50,14 @@ YAML keys (`section.key`); the tab names in the app are German, shown in parenth
 
 | Key | Default | Range / values | Description |
 |---|---|---|---|
-| `results_count` | `30` | 1 to 100 | Number of hits per search. |
+| `results_count` | `30` | 1 to 100 | Number of hits per search. The YouTube pace raises it for YouTube (100 / 200). |
 | `append_year` | `true` | | When a year filter is set, append the year to the search text. |
 
 ## filters (tab Filter & Keywords)
 
 | Key | Default | Range / values | Description |
 |---|---|---|---|
-| `min_duration` | `600` | seconds, >= 0 | Shortest accepted duration (10 minutes). Unknown duration and livestreams are always dropped. |
+| `min_duration` | `600` | seconds, >= 0 | Shortest accepted duration (10 minutes). Livestreams are always dropped; an unknown duration passes with a hint (v0.12.0) but is never downloaded automatically by the watchlist. |
 | `max_duration` | `0` | seconds, >= 0 | Longest accepted duration; `0` = unlimited, otherwise at least `min_duration`. |
 | `upload_period` | `all` | all, 7d, 30d, 1y, year, custom | Upload date window. |
 | `upload_year` | `0` | `0` = unset, otherwise 2005 to the current year | Required when `upload_period` is `year`. |
@@ -215,6 +215,9 @@ Details and rationale: [Throttling and backoff](Throttling-and-Backoff).
 | `max_searches_per_hour` | `20` | 1 to 200 | Searches per hour. |
 | `backoff_initial_hours` | `6` | 0.5 to 168 | First backoff after HTTP 429 or a bot check. |
 | `backoff_max_hours` | `48` | at least `backoff_initial_hours` | The backoff doubles up to this value. |
+| `pace` | `gentle` | `gentle`, `more`, `unlimited` | v0.12.0 **YouTube pace** (slider). `more` = more results & details, `unlimited` = no consideration (confirm + red warning). YouTube only; always sequential, backoff on 429 stays. See [YouTube pace](Throttling-and-Backoff#youtube-pace-v0120). |
+| `resolve_missing_per_search` | `10` | 0–30 | After a search, YouTube results without a length are loaded one by one in the background (own hourly quota, see next row). With pace `gentle` at most this many per search, `more`/`unlimited` load all of them. 0 = off. |
+| `max_details_per_hour` | `30` | 0–200 | Own hourly quota of those detail lookups; they never count as searches. 0 = no automatic lookups. Pace `more` raises it to at least 120, `unlimited` removes it (0 stays off). |
 
 ## soundcloud (tab SoundCloud)
 
