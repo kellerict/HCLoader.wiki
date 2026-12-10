@@ -4,7 +4,7 @@ What is planned for HCLoader after the first public release. The order may chang
 feedback are welcome in [Issues](https://github.com/kellerict/HCLoader/issues).
 Progress per version is tracked in the [milestones](https://github.com/kellerict/HCLoader/milestones).
 
-![Roadmap timeline: v0.1 to v0.12 released, signed installer planned for later](images/roadmap.svg)
+![Roadmap timeline: v0.1 to v0.13 released; v0.14 BPM, v0.15 DJ export and v0.16 track ID planned; signed installer later](images/roadmap.svg)
 
 | Version | Status | Planned |
 |---|---|---|
@@ -20,7 +20,7 @@ Progress per version is tracked in the [milestones](https://github.com/kellerict
 | **v0.10.0** | ✅&nbsp;Released | **Re-upload detection** via an offline audio fingerprint · more sources: Mixcloud and hearthis.at (archive.org postponed – see [Supported sources](Supported-Sources)) |
 | **v0.11.0** | ✅&nbsp;Released | **Calmer interface**: surfaces instead of frames, «⋯» row menus, library sections next to the title, «System OK» status, grouped settings tabs |
 | **v0.12.0** | ✅&nbsp;Released | **Guided timetable import**: preview of every pasted line, column mapping remembered per festival, no longer beta · **Filtered out, explained** in Discover · opt-in **YouTube pace** |
-| **v0.13.0** | Planned | **Import & library care**: import an existing MP3 collection, library check and repair, backup/restore, diagnostics bundle |
+| **v0.13.0** | ✅&nbsp;Released | **Import & library care**: import an existing MP3 collection, library check and repair, backup/restore, diagnostics bundle |
 | **v0.14.0** | Planned | Offline **BPM and key** detection · **smart playlists** · sync to phone/USB drive |
 | **v0.15.0** | Planned | **Export for DJ software** (rekordbox, Serato) · command palette (Ctrl+K) · setup assistant |
 | **v0.16.0** | Planned | **Recognise tracks in a mix** – offline against your own tracks, gaps optionally via a recognition service |
